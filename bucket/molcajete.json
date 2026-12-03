@@ -1,18 +1,36 @@
 {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Clientless remote desktop gateway (RDP, VNC, SSH) in Rust",
     "homepage": "https://github.com/molcajete-dev/molcajete",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/molcajete-dev/molcajete/releases/download/v0.1.0/molcajete-v0.1.0-x86_64-pc-windows-msvc.zip",
-            "hash": "fa0ab0b52753b1936209da1929e950059b7845fd891c107eec99518ffc480fc2",
-            "extract_dir": "molcajete-v0.1.0-x86_64-pc-windows-msvc"
+            "url": "https://github.com/molcajete-dev/molcajete/releases/download/v0.1.1/molcajete-v0.1.1-x86_64-pc-windows-msvc.zip",
+            "hash": "3ba0158d062369a7fd4dcb91f89626508543a41f03dbc7b85923dcdc641ff9a7",
+            "extract_dir": "molcajete-v0.1.1-x86_64-pc-windows-msvc"
         }
     },
     "bin": [
         "molcajete-gateway.exe",
         "molcajeted.exe"
+    ],
+    "persist": [
+        "config",
+        "data"
+    ],
+    "post_install": [
+        "$cfg = Join-Path $persist_dir 'config'",
+        "$data = Join-Path $persist_dir 'data'",
+        "New-Item -ItemType Directory -Force -Path $cfg, $data | Out-Null",
+        "$dCfg = Join-Path $cfg 'molcajeted.toml'",
+        "if (-not (Test-Path $dCfg)) { @('# User-owned configuration for molcajeted (persisted across scoop update).', 'bind_host = \"127.0.0.1\"', 'bind_port = 4822', 'video = [\"h265\", \"h264\", \"av1\"]') | Set-Content -Path $dCfg -Encoding UTF8 }",
+        "$gCfg = Join-Path $cfg 'gateway.toml'",
+        "$tomlData = $data -replace '\\\\', '/'",
+        "if (-not (Test-Path $gCfg)) { @('# User-owned configuration for molcajete-gateway (persisted across scoop update).', '[server]', 'listen = \"127.0.0.1:8080\"', ('data_dir = \"' + $tomlData + '\"'), '', '[guacd]', 'host = \"127.0.0.1\"', 'port = 4822') | Set-Content -Path $gCfg -Encoding UTF8 }"
+    ],
+    "notes": [
+        "Configuration files are persisted under $persist_dir\\config\\ (molcajeted.toml and gateway.toml).",
+        "Start either service with run-molcajeted.ps1 or run-gateway.ps1 in $dir (or press Ctrl+Break in the console to reload runtime settings)."
     ],
     "suggest": {
         "ffmpeg": "ffmpeg"
