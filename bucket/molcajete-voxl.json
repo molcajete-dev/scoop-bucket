@@ -1,13 +1,13 @@
 {
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "voxl low-latency desktop streaming plugin for molcajete",
     "homepage": "https://github.com/molcajete-dev/molcajete-voxl",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/molcajete-dev/molcajete-voxl/releases/download/v0.2.0/molcajete-voxl-v0.2.0-x86_64-pc-windows-msvc.zip",
-            "hash": "364a57b6ed32b4af7ae6440d99a4a7a5e28a54709fb5dc32eb9e449a3670f402",
-            "extract_dir": "molcajete-voxl-v0.2.0-x86_64-pc-windows-msvc"
+            "url": "https://github.com/molcajete-dev/molcajete-voxl/releases/download/v0.2.1/molcajete-voxl-v0.2.1-x86_64-pc-windows-msvc.zip",
+            "hash": "a7134fb143b49cc52b7e609053510fc5d2e044b8b50f88b46cb7d0c59e4bb902",
+            "extract_dir": "molcajete-voxl-v0.2.1-x86_64-pc-windows-msvc"
         }
     },
     "bin": [
