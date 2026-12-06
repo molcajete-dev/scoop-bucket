@@ -1,13 +1,13 @@
 {
-    "version": "0.2.3",
+    "version": "0.2.4",
     "description": "Clientless remote desktop gateway (RDP, VNC, SSH) in Rust",
     "homepage": "https://github.com/molcajete-dev/molcajete",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.3/molcajete-v0.2.3-x86_64-pc-windows-msvc.zip",
-            "hash": "53b7da65b5e2e1baea553f5c37744a59741b7cfc964cad1e3fba5076769b5035",
-            "extract_dir": "molcajete-v0.2.3-x86_64-pc-windows-msvc"
+            "url": "https://github.com/molcajete-dev/molcajete/releases/download/v0.2.4/molcajete-v0.2.4-x86_64-pc-windows-msvc.zip",
+            "hash": "df986ec1a87bf171377e3bc126f1b89a724c5e0ed9e83036c54c112bb4dabf43",
+            "extract_dir": "molcajete-v0.2.4-x86_64-pc-windows-msvc"
         }
     },
     "bin": [
