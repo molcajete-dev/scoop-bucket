@@ -1,13 +1,13 @@
 {
-    "version": "0.3.9",
+    "version": "0.3.10",
     "description": "Clientless remote desktop gateway (RDP, VNC, SSH) in Rust",
     "homepage": "https://github.com/molcajete-dev/molcajete",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/molcajete-dev/molcajete/releases/download/v0.3.9/molcajete-v0.3.9-x86_64-pc-windows-msvc.zip",
-            "hash": "184775050e41545716c66af435b7b4bdae898523a2a036c3714b0b9234d3f9a6",
-            "extract_dir": "molcajete-v0.3.9-x86_64-pc-windows-msvc"
+            "url": "https://github.com/molcajete-dev/molcajete/releases/download/v0.3.10/molcajete-v0.3.10-x86_64-pc-windows-msvc.zip",
+            "hash": "1fe8df421b81b5cdb0e16618e8113a220284bac551e7f6964c39453600f6afe4",
+            "extract_dir": "molcajete-v0.3.10-x86_64-pc-windows-msvc"
         }
     },
     "bin": [
@@ -23,14 +23,16 @@
         "$data = Join-Path $persist_dir 'data'",
         "New-Item -ItemType Directory -Force -Path $cfg, $data | Out-Null",
         "$dCfg = Join-Path $cfg 'molcajeted.toml'",
-        "if (-not (Test-Path $dCfg)) { @('# User-owned configuration for molcajeted (persisted across scoop update).', 'bind_host = \"127.0.0.1\"', 'bind_port = 4822', 'video = [\"h265\", \"h264\", \"av1\"]') | Set-Content -Path $dCfg -Encoding UTF8 }",
+        "if (-not (Test-Path $dCfg)) { @('# User-owned configuration for molcajeted (persisted across scoop update).', '# A Windows service installed with `molcajeted service install` uses its own copy in %ProgramData%.', 'bind_host = \"127.0.0.1\"', 'bind_port = 4822', 'video = [\"h265\", \"h264\", \"av1\"]') | Set-Content -Path $dCfg -Encoding UTF8 }",
         "$gCfg = Join-Path $cfg 'gateway.toml'",
         "$tomlData = $data -replace '\\\\', '/'",
-        "if (-not (Test-Path $gCfg)) { @('# User-owned configuration for molcajete-gateway (persisted across scoop update).', '[server]', 'listen = \"127.0.0.1:8080\"', ('data_dir = \"' + $tomlData + '\"'), '', '[guacd]', 'host = \"127.0.0.1\"', 'port = 4822') | Set-Content -Path $gCfg -Encoding UTF8 }"
+        "if (-not (Test-Path $gCfg)) { @('# User-owned configuration for molcajete-gateway (persisted across scoop update).', '# A Windows service installed with `molcajete-gateway service install` uses its own copy in %ProgramData%.', '[server]', 'listen = \"127.0.0.1:8080\"', ('data_dir = \"' + $tomlData + '\"'), '', '[guacd]', 'host = \"127.0.0.1\"', 'port = 4822') | Set-Content -Path $gCfg -Encoding UTF8 }"
     ],
     "notes": [
         "Configuration files are persisted under $persist_dir\\config\\ (molcajeted.toml and gateway.toml).",
-        "Start either service with run-molcajeted.ps1 or run-gateway.ps1 in $dir (or press Ctrl+Break in the console to reload runtime settings)."
+        "Start either program with run-molcajeted.ps1 or run-gateway.ps1 in $dir (press Ctrl+Break in the console to reload runtime settings).",
+        "To run at boot, use `molcajeted service install` or `molcajete-gateway service install` in an elevated terminal. The service reads its own configuration in %ProgramData%\\molcajete\\<service>\\, not the persisted one.",
+        "scoop update does not update an installed service: run `service install` again afterwards."
     ],
     "suggest": {
         "ffmpeg": "ffmpeg"
